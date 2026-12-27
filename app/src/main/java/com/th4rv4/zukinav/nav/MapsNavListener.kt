@@ -119,6 +119,10 @@ class MapsNavListener : NotificationListenerService() {
     AppLog.d("Calls", "Phone call: ${n.pkg}, type ${n.callType}, ongoing ${n.ongoing}, " +
         "summary ${n.groupSummary}, phone ${phoneState().name}, buttons $buttons")
             }
+            if (declineIfUnknown(sbn, n)) return
+autoReply.onNotification(sbn, DashService.linkState == ClusterLink.State.READY)
+deliver(alerts.posted(n, Clock.now()))
+        }
     }
 
     /**
