@@ -112,10 +112,13 @@ class MapsNavListener : NotificationListenerService() {
             } else if (AlertTracker.isWhatsApp(n.pkg) && n.category == AlertTracker.CATEGORY_MISSED_CALL) {
                 AppLog.d("Calls", "WhatsApp missed-call notification: summary ${n.groupSummary}, \"${LogPrivacy.maskWords(n.text)}\"")
             }
-            if (declineIfUnknown(sbn, n)) return
-            autoReply.onNotification(sbn, DashService.linkState == ClusterLink.State.READY)
-            deliver(alerts.posted(n, Clock.now()))
-        }
+
+
+            if (n.category == AlertTracker.CATEGORY_CALL && !AlertTracker.isWhatsApp(n.pkg)) {
+    val buttons = sbn.notification.actions?.joinToString("/") { it.title?.toString().orEmpty() }
+    AppLog.d("Calls", "Phone call: ${n.pkg}, type ${n.callType}, ongoing ${n.ongoing}, " +
+        "summary ${n.groupSummary}, phone ${phoneState().name}, buttons $buttons")
+            }
     }
 
     /**
