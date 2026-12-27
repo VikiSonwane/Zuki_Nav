@@ -210,7 +210,7 @@ class AlertTracker(
     private fun onCall(n: Notice, now: Long, out: MutableList<Alert>) {
         val incoming = when (n.callType) {
             TYPE_INCOMING, TYPE_SCREENING -> true
-            TYPE_ONGOING -> false
+            TYPE_ONGOING -> n.pkg == "com.samsung.android.incallui" && phoneState() == PhoneState.RINGING
             // Phone apps without CallStyle: guess from the wording.
             else -> !n.ongoing || INCOMING_WORDS.containsMatchIn("${n.title} ${n.text}".lowercase()) ||
     phoneState() == PhoneState.RINGING
