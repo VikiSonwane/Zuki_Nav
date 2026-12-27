@@ -212,7 +212,8 @@ class AlertTracker(
             TYPE_INCOMING, TYPE_SCREENING -> true
             TYPE_ONGOING -> false
             // Phone apps without CallStyle: guess from the wording.
-            else -> !n.ongoing || INCOMING_WORDS.containsMatchIn("${n.title} ${n.text}".lowercase())
+            else -> !n.ongoing || INCOMING_WORDS.containsMatchIn("${n.title} ${n.text}".lowercase()) ||
+    phoneState() == PhoneState.RINGING
         }
         val caller = callerName(n)
         val whatsapp = isWhatsApp(n.pkg)
